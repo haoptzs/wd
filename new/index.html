@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f6f1e9" />
+    <title>Tạo link thiệp mời — Duy & Hân</title>
+    <style>
+      :root {
+        color-scheme: light;
+        font-family: Baskerville, "Libre Baskerville", "Times New Roman", serif;
+        color: #18302f;
+        background: #f6f1e9;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        min-height: 100svh;
+        margin: 0;
+        display: grid;
+        place-items: center;
+        padding: 24px;
+        background: radial-gradient(circle at top, #fffdf9 0, #f6f1e9 68%);
+      }
+      main {
+        width: min(100%, 520px);
+        padding: clamp(24px, 6vw, 44px);
+        border: 1px solid #d9cbb4;
+        border-radius: 18px;
+        background: rgb(255 255 255 / 0.82);
+        box-shadow: 0 20px 55px rgb(29 46 43 / 0.12);
+      }
+      h1 {
+        margin: 0 0 8px;
+        text-align: center;
+        font-size: clamp(25px, 6vw, 34px);
+      }
+      .intro {
+        margin: 0 0 28px;
+        color: #71695f;
+        text-align: center;
+        line-height: 1.5;
+      }
+      label {
+        display: block;
+        margin: 18px 0 8px;
+        font-weight: 700;
+      }
+      input,
+      select {
+        width: 100%;
+        min-height: 48px;
+        padding: 10px 13px;
+        border: 1px solid #cbbda8;
+        border-radius: 8px;
+        background: #fff;
+        color: inherit;
+        font: inherit;
+        font-size: 17px;
+      }
+      button {
+        min-height: 48px;
+        padding: 10px 18px;
+        border: 0;
+        border-radius: 999px;
+        color: #fff;
+        background: #075a56;
+        font: inherit;
+        font-size: 17px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      button:hover {
+        background: #0b716a;
+      }
+      #generate {
+        width: 100%;
+        margin-top: 24px;
+      }
+      .result {
+        margin-top: 24px;
+        padding-top: 20px;
+        border-top: 1px solid #ded3c3;
+      }
+      .result[hidden] {
+        display: none;
+      }
+      .preview {
+        margin: 0 0 12px;
+        text-align: center;
+      }
+      .preview strong {
+        color: #075a56;
+      }
+      .link-output {
+        display: block;
+        overflow-wrap: anywhere;
+        padding: 12px;
+        border-radius: 8px;
+        background: #f2eee7;
+        color: #18302f;
+        line-height: 1.5;
+      }
+      #copyLink {
+        width: 100%;
+        margin-top: 12px;
+        background: #9c8260;
+      }
+      #copyStatus {
+        min-height: 1.4em;
+        margin: 10px 0 0;
+        text-align: center;
+        color: #075a56;
+      }
+      .back {
+        display: block;
+        margin-top: 22px;
+        color: #6e5d48;
+        text-align: center;
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        button {
+          transition:
+            background 160ms ease,
+            transform 160ms ease;
+        }
+        button:hover {
+          transform: translateY(-1px);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Tạo link thiệp mời</h1>
+      <form id="linkForm">
+        <label for="venue">Nơi tổ chức</label>
+        <select id="venue" name="venue">
+          <option value="kd">Nhà trai — Khánh Duy</option>
+          <option value="dh">Nhà gái — Diễm Hân</option>
+        </select>
+
+        <label for="guestName">Tên khách mời</label>
+        <input
+          id="guestName"
+          name="name"
+          type="text"
+          maxlength="100"
+          autocomplete="name"
+          placeholder="Tên khách mời"
+          required
+        />
+        <button id="generate" type="submit">TẠO LINK THIỆP</button>
+      </form>
+
+      <section class="result" id="result" aria-live="polite" hidden>
+        <p class="preview">
+          Thiệp sẽ kính mời <strong id="previewName"></strong>
+        </p>
+        <a
+          class="link-output"
+          id="generatedLink"
+          target="_blank"
+          rel="noreferrer"
+        ></a>
+        <button id="copyLink" type="button">SAO CHÉP LINK</button>
+        <p id="copyStatus"></p>
+      </section>
+
+      <a class="back" href="/kd/">Mở thiệp cưới</a>
+    </main>
+    <script>
+      const form = document.querySelector("#linkForm");
+      const result = document.querySelector("#result");
+      const generatedLink = document.querySelector("#generatedLink");
+      const copyStatus = document.querySelector("#copyStatus");
+
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const venue =
+          document.querySelector("#venue").value === "dh" ? "dh" : "kd";
+        const name = document.querySelector("#guestName").value.trim();
+        if (!name) return;
+
+        const url = new URL(`/${venue}/`, "https://duyhanwedding.com");
+        url.searchParams.set("name", name);
+        generatedLink.href = url.toString();
+        generatedLink.textContent = url.toString();
+        document.querySelector("#previewName").textContent = name;
+        copyStatus.textContent = "";
+        result.hidden = false;
+      });
+
+      document
+        .querySelector("#copyLink")
+        .addEventListener("click", async () => {
+          try {
+            await navigator.clipboard.writeText(generatedLink.href);
+            copyStatus.textContent = "Đã sao chép link.";
+          } catch {
+            copyStatus.textContent =
+              "Không sao chép tự động được. Hãy chọn và sao chép link ở trên.";
+          }
+        });
+    </script>
+  </body>
+</html>

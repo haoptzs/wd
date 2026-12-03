@@ -12,6 +12,8 @@ python3 -m http.server 4173
 
 Chạy lệnh từ thư mục này. Mở `http://localhost:4173/kd/` cho lễ nhà trai hoặc `http://localhost:4173/dh/` cho lễ nhà gái. Có thể thêm `?open=1` để bỏ qua màn hình mở thiệp.
 
+Trang tạo link khách mời: `http://localhost:4173/new/`. Trên domain thật dùng `https://duyhanwedding.com/new/`; tên khách được thêm vào query `name` và hiển thị ở bìa thiệp.
+
 ## Nội dung
 
 - Màn mở thiệp và nhạc nền

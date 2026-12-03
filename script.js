@@ -10,6 +10,8 @@ const routeData = {
     weekday: "CHỦ NHẬT",
     time: "09:00",
     address: "Ấp Gò Me, xã Tân Điền, tỉnh Đồng Tháp",
+    mapCoordinates: "10.3590228,106.7295039",
+    mapLink: "https://maps.app.goo.gl/DjCTAvPCrJxttuKQ6",
     family: [
       ["Ông", "Phan Văn Ly"],
       ["Bà", "Huỳnh Thị Mỹ Hiệp"],
@@ -19,6 +21,14 @@ const routeData = {
     events: [
       { time: "09:00", title: "CA 1 – ĐÓN KHÁCH", detail: "Người nhà và nhà gái" },
       { time: "12:00", title: "CA 2 – ĐÓN KHÁCH", detail: "Bạn bè, đối tác gia đình" },
+    ],
+    timeline: [
+      { time: "05:00", title: "Lễ Gia Tiên Tiệc Nhà Gái" },
+      { time: "05:30", title: "Lễ Đón Dâu" },
+      { time: "09:00", title: "Lễ gia tiên Tiệc Nhà Trai" },
+      { time: "10:00", title: "Đón Khách" },
+      { time: "11:00", title: "Nghi Thức Lễ Thành Hôn" },
+      { time: "12:00", title: "Khai Tiệc & Chào Khách từng bàn" },
     ],
     photos: [4, 5, 1, 7, 8, 6, 2, 3].map((n) => `kd/images/${n}.webp`),
     heroPhoto: "kd/images/cover.webp",
@@ -34,7 +44,8 @@ const routeData = {
     weekday: "CHỦ NHẬT",
     time: "11:00",
     address: "Số 54, Nguyễn Trãi, ấp Chợ, xã Cái Nhum, tỉnh Vĩnh Long",
-    mapLink: "https://maps.app.goo.gl/2bgYhqZ8hhZgDyWZ9",
+    mapCoordinates: "10.1746099,106.1120333",
+    mapLink: "https://maps.app.goo.gl/KCuEa4MCttKMn4UV6",
     family: [
       ["Ông", "Lâm Vũ Oai"],
       ["Bà", "Trần Thị Hồng Diễm"],
@@ -42,6 +53,12 @@ const routeData = {
     placeName: "TRUNG TÂM VĂN HÓA HUYỆN MANG THÍT",
     overnightDate: "19/12",
     events: [{ time: "11:00", title: "LỄ VU QUY", detail: "" }],
+    timeline: [
+      { time: "08:00", title: "Lễ Gia Tiên Tiệc Hỏi Cưới" },
+      { time: "10:30", title: "Đón khách" },
+      { time: "11:00", title: "Nghi Thức Lễ Thành Hôn" },
+      { time: "12:00", title: "Khai Tiệc & Chào Khách từng bàn" },
+    ],
     photos: [4, 5, 1, 7, 8, 6, 2, 3].map((n) => `dh/images/${n}.webp`),
     heroPhoto: "dh/images/cover.webp",
   },
@@ -51,6 +68,9 @@ const requestedRoute =
   (window.location.pathname.toLowerCase().includes("/dh") ? "dh" : "kd");
 const routeKey = routeData[requestedRoute] ? requestedRoute : "kd";
 const wedding = routeData[routeKey];
+const guestName =
+  new URLSearchParams(window.location.search).get("name")?.trim().slice(0, 100) || "";
+window.invitationGuest = Object.freeze({ name: guestName });
 const weddingDate = new Date(`${wedding.date}T${wedding.time}:00+07:00`);
 const guestbookEndpoint =
   "https://script.google.com/macros/s/AKfycbwB_8VShUzSBs-nAcr5kr4C-24Fs4N2X5e2xGXqPDun5W-Vn6_8mQKvFihYEGAMMIk/exec";
@@ -332,7 +352,20 @@ function applyWeddingRoute() {
     wedding.key === "kd" ? "#082d2b" : "#3b0819";
   document.title = `Khánh Duy & Diễm Hân — ${wedding.title}`;
   document.querySelector("#opening-title").setAttribute("aria-label", "Khánh Duy và Diễm Hân");
+  const coverNames = document.querySelectorAll("#opening-title > span");
+  coverNames[0].textContent = wedding.key === "dh" ? "Diễm Hân" : "Khánh Duy";
+  coverNames[1].textContent = wedding.key === "dh" ? "Khánh Duy" : "Diễm Hân";
   document.querySelector(".opening-date").textContent = wedding.dateLabel;
+  const openingInvite = document.querySelector(".opening-invite");
+  openingInvite.replaceChildren();
+  if (guestName) {
+    openingInvite.append(document.createTextNode("Thân Mời: "));
+    const guestNameLabel = document.createElement("strong");
+    guestNameLabel.textContent = guestName;
+    openingInvite.append(guestNameLabel);
+  } else {
+    openingInvite.textContent = "Thân Mời";
+  }
   document.querySelector(".hero-photo img").src = wedding.heroPhoto;
   document.querySelector(".hero-photo img").onerror = (event) => {
     event.currentTarget.onerror = null;
@@ -413,14 +446,14 @@ function applyWeddingRoute() {
   const location = document.querySelector(".location");
   location.querySelector("h2").textContent = "TIỆC CƯỚI SẼ TỔ CHỨC TẠI";
   location.querySelector("p").textContent = wedding.address;
-  const mapQuery = encodeURIComponent(wedding.address);
+  const mapQuery = encodeURIComponent(wedding.mapCoordinates || wedding.address);
   location.querySelector("iframe").src = `https://maps.google.com/maps?q=${mapQuery}&z=15&output=embed`;
   location.querySelector(".direction-link").href =
     wedding.mapLink || `https://maps.google.com/?q=${mapQuery}`;
 
   const timeline = document.querySelector(".timeline");
   timeline.replaceChildren();
-  wedding.events.forEach((event) => {
+  (wedding.timeline || wedding.events).forEach((event) => {
     const item = document.createElement("li");
     const time = document.createElement("time");
     time.textContent = event.time;
