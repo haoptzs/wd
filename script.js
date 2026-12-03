@@ -120,7 +120,6 @@ const currentPhoto = document.querySelector("#currentPhoto");
 const wishes = document.querySelector("#wishes");
 const wishForm = document.querySelector("#wishForm");
 const rsvpForm = document.querySelector("#rsvpForm");
-const giftModal = document.querySelector("#giftModal");
 let activePhoto = 0;
 let carouselTimer = 0;
 let carouselVisible = false;
@@ -350,11 +349,17 @@ function applyWeddingRoute() {
   document.body.dataset.route = wedding.key;
   document.querySelector('meta[name="theme-color"]').content =
     wedding.key === "kd" ? "#082d2b" : "#3b0819";
-  document.title = `Khánh Duy & Diễm Hân — ${wedding.title}`;
-  document.querySelector("#opening-title").setAttribute("aria-label", "Khánh Duy và Diễm Hân");
+  const coupleNames = wedding.key === "dh"
+    ? { first: "Diễm Hân", second: "Khánh Duy" }
+    : { first: "Khánh Duy", second: "Diễm Hân" };
+  document.title = `${coupleNames.first} & ${coupleNames.second} — ${wedding.title}`;
+  document.querySelector("#opening-title").setAttribute("aria-label", `${coupleNames.first} và ${coupleNames.second}`);
   const coverNames = document.querySelectorAll("#opening-title > span");
-  coverNames[0].textContent = wedding.key === "dh" ? "Diễm Hân" : "Khánh Duy";
-  coverNames[1].textContent = wedding.key === "dh" ? "Khánh Duy" : "Diễm Hân";
+  coverNames[0].textContent = coupleNames.first;
+  coverNames[1].textContent = coupleNames.second;
+  const ceremonyNames = document.querySelectorAll(".couple-full > span");
+  ceremonyNames[0].textContent = coupleNames.first;
+  ceremonyNames[1].textContent = coupleNames.second;
   document.querySelector(".opening-date").textContent = wedding.dateLabel;
   const openingInvite = document.querySelector(".opening-invite");
   openingInvite.replaceChildren();
@@ -441,7 +446,7 @@ function applyWeddingRoute() {
   const end = new Date(start.getTime() + 3 * 60 * 60 * 1000);
   const toCalendarDate = (date) =>
     date.toISOString().replaceAll(/[-:]/g, "").replace(/\.\d{3}/, "");
-  calendarLink.href = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(`Lễ cưới Khánh Duy & Diễm Hân (${wedding.side})`)}&dates=${toCalendarDate(start)}/${toCalendarDate(end)}&details=${encodeURIComponent(wedding.address)}`;
+  calendarLink.href = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(`Lễ cưới ${coupleNames.first} & ${coupleNames.second} (${wedding.side})`)}&dates=${toCalendarDate(start)}/${toCalendarDate(end)}&details=${encodeURIComponent(wedding.address)}`;
 
   const location = document.querySelector(".location");
   location.querySelector("h2").textContent = "TIỆC CƯỚI SẼ TỔ CHỨC TẠI";
@@ -490,7 +495,8 @@ function applyWeddingRoute() {
   document.querySelector("#schedule-title").textContent = `LỊCH TRÌNH ${wedding.title}`;
 
   const heroImage = document.querySelector(".hero-photo img");
-  heroImage.alt = `Ảnh cưới Khánh Duy và Diễm Hân — ${wedding.side}`;
+  const coupleLabel = wedding.key === "dh" ? "Diễm Hân và Khánh Duy" : "Khánh Duy và Diễm Hân";
+  heroImage.alt = `Ảnh cưới ${coupleLabel} — ${wedding.side}`;
   document.querySelectorAll(".carousel-count").forEach((count) => {
     count.lastChild.textContent = ` / ${photoSources.length}`;
   });
@@ -520,7 +526,8 @@ function buildCarousel() {
 
     const image = document.createElement("img");
     image.src = source;
-    image.alt = `Ảnh cưới ${index + 1} của Khánh Duy và Diễm Hân`;
+    const coupleLabel = wedding.key === "dh" ? "Diễm Hân và Khánh Duy" : "Khánh Duy và Diễm Hân";
+    image.alt = `Ảnh cưới ${index + 1} của ${coupleLabel}`;
     image.loading = index > 2 ? "lazy" : "eager";
     image.onerror = () => {
       image.onerror = null;
@@ -690,18 +697,6 @@ async function loadWishes() {
   }
 }
 
-function openGift() {
-  giftModal.hidden = false;
-  document.body.classList.add("locked");
-  giftModal.querySelector(".modal-close").focus();
-}
-
-function closeGift() {
-  giftModal.hidden = true;
-  document.body.classList.remove("locked");
-  document.querySelector("#giftButton").focus();
-}
-
 function setupReveal() {
   const observer = new IntersectionObserver(
     (entries) => {
@@ -758,10 +753,6 @@ document
 document
   .querySelector("#nextPhoto")
   .addEventListener("click", () => moveCarousel(1));
-document.querySelector("#giftButton").addEventListener("click", openGift);
-document
-  .querySelectorAll("[data-close-modal]")
-  .forEach((button) => button.addEventListener("click", closeGift));
 document.querySelectorAll("[data-scroll-to]").forEach((button) => {
   button.addEventListener("click", () =>
     document
@@ -772,7 +763,6 @@ document.querySelectorAll("[data-scroll-to]").forEach((button) => {
 wishForm.addEventListener("submit", submitWish);
 rsvpForm.addEventListener("submit", submitRsvp);
 document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape" && !giftModal.hidden) closeGift();
   if (event.key === "ArrowLeft") moveCarousel(-1);
   if (event.key === "ArrowRight") moveCarousel(1);
 });
