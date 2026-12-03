@@ -395,7 +395,8 @@ function applyWeddingRoute() {
       address: "Số 28 Ấp Chợ, xã Cái Nhum, tỉnh Vĩnh Long",
     },
   ];
-  families.forEach((details, index) => {
+  const orderedFamilies = wedding.key === "dh" ? [...families].reverse() : families;
+  orderedFamilies.forEach((details, index) => {
     if (index) {
       const divider = document.createElement("span");
       divider.className = "parents-divider";
