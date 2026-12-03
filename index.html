@@ -3,21 +3,22 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#080808" />
+    <meta name="theme-color" content="#3b0819" />
     <meta
       name="description"
-      content="Thiệp cưới online phong cách rèm thêu trắng của Khánh Duy và Diễm Hân."
+      content="Thiệp cưới phong cách lụa đỏ đô của Khánh Duy và Diễm Hân."
     />
     <title>Khánh Duy & Diễm Hân — Thiệp cưới</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&family=The+Nautigal:wght@400;700&family=Viaoda+Libre&family=Clicker+Script&family=Lora:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Allura&family=Cormorant+Garamond:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&family=The+Nautigal:wght@400;700&family=Viaoda+Libre&family=Clicker+Script&family=Lora:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body class="locked">
+    <div class="heart-rain" id="heartRain" aria-hidden="true"></div>
     <div
       class="opening"
       id="opening"
@@ -61,7 +62,7 @@
           <div class="hero-photo reveal">
             <div class="hero-photo-tilt">
               <img
-                src="assets/photo-5.webp"
+                src="kd/images/cover.webp"
                 alt="Ảnh cưới Khánh Duy và Diễm Hân"
               />
             </div>
@@ -73,9 +74,12 @@
         </div>
         <div class="names-section">
           <div class="names reveal">
-            <span>Khánh Duy</span>
-            <span>Diễm Hân</span>
-            <span class="names-watermark" aria-hidden="true">&amp;</span>
+            <img
+              class="names-watermark"
+              src="assets/hd-logo.png"
+              alt=""
+              aria-hidden="true"
+            />
           </div>
         </div>
       </section>
@@ -89,20 +93,24 @@
           <h2 id="ceremony-title">THÔNG TIN LỄ CƯỚI</h2>
           <div class="parents-grid reveal">
             <div>
-              <small>Ông Bà</small>
-              <strong>Trịnh Minh Tuấn</strong>
-              <strong>Trịnh Tuệ Anh</strong>
+              <small>NHÀ TRAI</small>
+              <strong>Ông: Phan Văn Ly</strong>
+              <strong>Bà: Huỳnh Thị Mỹ Hiệp</strong>
+              <p>Ấp Gò Me, xã Tân Điền, tỉnh Đồng Tháp</p>
             </div>
             <span class="parents-divider" aria-hidden="true"></span>
             <div>
-              <small>Ông Bà</small>
-              <strong>Đinh Văn Toàn</strong>
-              <strong>Đinh Thanh Trúc</strong>
+              <small>NHÀ GÁI</small>
+              <strong>Ông: Lâm Vũ Oai</strong>
+              <strong>Bà: Trần Thị Hồng Diễm</strong>
+              <p>Số 28 Ấp Chợ, xã Cái Nhum, tỉnh Vĩnh Long</p>
             </div>
           </div>
 
           <p class="announcement reveal">
-            <span class="announcement-line">HAI GIA ĐÌNH TRÂN TRỌNG BÁO TIN</span>
+            <span class="announcement-line"
+              >HAI GIA ĐÌNH TRÂN TRỌNG BÁO TIN</span
+            >
             <span class="announcement-line">LỄ THÀNH HÔN</span>
             <span class="announcement-line">CỦA HAI CON CHÚNG TÔI</span>
           </p>
@@ -257,11 +265,38 @@
           <p>Trang phục dự tiệc</p>
           <div
             class="color-dots"
-            aria-label="Màu trang phục: đen, nâu be và trắng kem"
+            aria-label="Màu trang phục: đỏ, trắng, đen, be và xanh"
           >
-            <span style="--dot: #2f2a26"></span>
-            <span style="--dot: #a08b74"></span>
-            <span style="--dot: #f4efe7"></span>
+            <span
+              role="img"
+              style="--dot: #781630"
+              title="Đỏ"
+              aria-label="Đỏ"
+            ></span>
+            <span
+              role="img"
+              style="--dot: #fffdfb"
+              title="Trắng"
+              aria-label="Trắng"
+            ></span>
+            <span
+              role="img"
+              style="--dot: #171417"
+              title="Đen"
+              aria-label="Đen"
+            ></span>
+            <span
+              role="img"
+              style="--dot: #c6ad91"
+              title="Be"
+              aria-label="Be"
+            ></span>
+            <span
+              role="img"
+              style="--dot: #315b79"
+              title="Xanh"
+              aria-label="Xanh"
+            ></span>
           </div>
         </div>
 
@@ -294,7 +329,39 @@
         id="guestbook"
         aria-labelledby="guestbook-title"
       >
-        <h2 id="guestbook-title">SỔ LƯU BÚT</h2>
+        <h2 id="guestbook-title">XÁC NHẬN THAM DỰ</h2>
+        <form class="rsvp-form" id="rsvpForm">
+          <label class="rsvp-field">
+            <span>Họ tên</span>
+            <input
+              id="rsvpName"
+              name="name"
+              maxlength="70"
+              placeholder="Tên khách mời"
+              required
+            />
+          </label>
+          <label class="rsvp-field">
+            <span>Anh/chị có ở lại tối 19/12 không?</span>
+            <select name="overnight" required>
+              <option value="" disabled selected>Chọn câu trả lời</option>
+              <option value="Có">Có, tôi sẽ ở lại</option>
+              <option value="Không">Không</option>
+            </select>
+          </label>
+          <label class="rsvp-field">
+            <span>Anh/chị đã có xe di chuyển chưa?</span>
+            <select name="transport" required>
+              <option value="" disabled selected>Chọn câu trả lời</option>
+              <option value="Đã có xe">Đã có xe</option>
+              <option value="Chưa có xe">Chưa có xe</option>
+            </select>
+          </label>
+          <button class="black-button" type="submit">GỬI XÁC NHẬN</button>
+          <p class="rsvp-status" id="rsvpStatus" aria-live="polite"></p>
+        </form>
+
+        <h2 class="guestbook-subtitle">SỔ LƯU BÚT</h2>
         <form id="wishForm">
           <label>
             <span class="sr-only">Tên của bạn</span>

@@ -1,7 +1,61 @@
-const weddingDate = new Date("2027-01-16T18:00:00+07:00");
-const photoSources = [4, 5, 1, 7, 8, 6, 2, 3].map(
-  (assetIndex) => `assets/photo-${assetIndex}.webp`,
-);
+const routeData = {
+  kd: {
+    key: "kd",
+    side: "NHÀ TRAI",
+    title: "LỄ CƯỚI NHÀ TRAI",
+    ceremonyName: "LỄ THÀNH HÔN",
+    date: "2027-01-17",
+    dateLabel: "17 tháng 1, 2027",
+    lunarDate: "(TỨC NGÀY 10 THÁNG 12 NĂM 2026 ÂM LỊCH)",
+    weekday: "CHỦ NHẬT",
+    time: "09:00",
+    address: "Ấp Gò Me, xã Tân Điền, tỉnh Đồng Tháp",
+    family: [
+      ["Ông", "Phan Văn Ly"],
+      ["Bà", "Huỳnh Thị Mỹ Hiệp"],
+    ],
+    placeName: "TƯ GIA NHÀ TRAI",
+    overnightDate: "16/1",
+    events: [
+      { time: "09:00", title: "CA 1 – ĐÓN KHÁCH", detail: "Người nhà và nhà gái" },
+      { time: "12:00", title: "CA 2 – ĐÓN KHÁCH", detail: "Bạn bè, đối tác gia đình" },
+    ],
+    photos: [4, 5, 1, 7, 8, 6, 2, 3].map((n) => `kd/images/${n}.webp`),
+    heroPhoto: "kd/images/cover.webp",
+  },
+  dh: {
+    key: "dh",
+    side: "NHÀ GÁI",
+    title: "LỄ CƯỚI NHÀ GÁI",
+    ceremonyName: "LỄ VU QUY",
+    date: "2026-12-20",
+    dateLabel: "20 tháng 12, 2026",
+    lunarDate: "(TỨC NGÀY 12 THÁNG 11 NĂM 2026 ÂM LỊCH)",
+    weekday: "CHỦ NHẬT",
+    time: "11:00",
+    address: "Số 54, Nguyễn Trãi, ấp Chợ, xã Cái Nhum, tỉnh Vĩnh Long",
+    mapLink: "https://maps.app.goo.gl/2bgYhqZ8hhZgDyWZ9",
+    family: [
+      ["Ông", "Lâm Vũ Oai"],
+      ["Bà", "Trần Thị Hồng Diễm"],
+    ],
+    placeName: "TRUNG TÂM VĂN HÓA HUYỆN MANG THÍT",
+    overnightDate: "19/12",
+    events: [{ time: "11:00", title: "LỄ VU QUY", detail: "" }],
+    photos: [4, 5, 1, 7, 8, 6, 2, 3].map((n) => `dh/images/${n}.webp`),
+    heroPhoto: "dh/images/cover.webp",
+  },
+};
+const requestedRoute =
+  window.WEDDING_ROUTE ||
+  (window.location.pathname.toLowerCase().includes("/dh") ? "dh" : "kd");
+const routeKey = routeData[requestedRoute] ? requestedRoute : "kd";
+const wedding = routeData[routeKey];
+const weddingDate = new Date(`${wedding.date}T${wedding.time}:00+07:00`);
+const guestbookEndpoint =
+  "https://script.google.com/macros/s/AKfycbwB_8VShUzSBs-nAcr5kr4C-24Fs4N2X5e2xGXqPDun5W-Vn6_8mQKvFihYEGAMMIk/exec";
+const guestbookToken = "dhdhdhdhdh";
+const photoSources = wedding.photos;
 
 const seededWishes = [
   [
@@ -33,6 +87,7 @@ const seededWishes = [
 
 const opening = document.querySelector("#opening");
 const site = document.querySelector("#site");
+const heartRain = document.querySelector("#heartRain");
 const openInvitation = document.querySelector("#openInvitation");
 const snowBurst = document.querySelector("#snowBurst");
 const musicToggle = document.querySelector("#musicToggle");
@@ -44,6 +99,7 @@ const carouselStage = document.querySelector("#carouselStage");
 const currentPhoto = document.querySelector("#currentPhoto");
 const wishes = document.querySelector("#wishes");
 const wishForm = document.querySelector("#wishForm");
+const rsvpForm = document.querySelector("#rsvpForm");
 const giftModal = document.querySelector("#giftModal");
 let activePhoto = 0;
 let carouselTimer = 0;
@@ -155,6 +211,27 @@ function createSnowBurst() {
   }
 }
 
+function createHeartRain() {
+  if (!heartRain || heartRain.childElementCount) return;
+  for (let index = 0; index < 24; index += 1) {
+    const heart = document.createElement("span");
+    const isOutline = Math.random() < 0.42;
+    heart.className = `heart-particle ${isOutline ? "heart-outline" : "heart-solid"}`;
+    heart.textContent = "♥";
+    heart.style.left = `${Math.random() * 100}%`;
+    heart.style.setProperty("--heart-size", `${11 + Math.random() * 18}px`);
+    heart.style.setProperty("--heart-opacity", `${0.28 + Math.random() * 0.38}`);
+    heart.style.setProperty("--heart-duration", `${9 + Math.random() * 10}s`);
+    heart.style.setProperty("--heart-delay", `${-Math.random() * 19}s`);
+    heart.style.setProperty("--heart-flip", Math.random() < 0.38 ? "-1" : "1");
+    heart.style.setProperty("--heart-tilt", `${-42 + Math.random() * 84}deg`);
+    heart.style.setProperty("--heart-sway-a", `${-36 + Math.random() * 72}px`);
+    heart.style.setProperty("--heart-sway-b", `${-36 + Math.random() * 72}px`);
+    heart.style.setProperty("--heart-sway-c", `${-36 + Math.random() * 72}px`);
+    heartRain.append(heart);
+  }
+}
+
 function playMusic() {
   music.volume = 0.45;
   const promise = music.play();
@@ -178,6 +255,212 @@ function toggleMusic() {
     musicToggle.setAttribute("aria-pressed", "false");
     musicToggle.setAttribute("aria-label", "Bật nhạc");
   }
+}
+
+function makeDateLockup(dateValue, large = false) {
+  const [year, month, day] = dateValue.split("-").map(Number);
+  const lockup = document.createElement("div");
+  lockup.className = `date-lockup${large ? " large reveal" : ""}`;
+  const dayNumber = document.createElement("b");
+  dayNumber.textContent = String(day);
+  const divider = document.createElement("span");
+  divider.className = "date-divider";
+  divider.setAttribute("aria-hidden", "true");
+  const monthBlock = document.createElement("div");
+  monthBlock.className = "date-month";
+  const monthName = document.createElement("strong");
+  monthName.textContent = `THÁNG ${String(month).padStart(2, "0")}`;
+  const yearLabel = document.createElement("span");
+  yearLabel.textContent = String(year);
+  monthBlock.append(monthName, yearLabel);
+  lockup.append(dayNumber, divider, monthBlock);
+  return lockup;
+}
+
+function makeEventBlock(event) {
+  const block = document.createElement("div");
+  block.className = "ceremony-block reveal route-event-block";
+  const heading = document.createElement("h3");
+  heading.textContent = event.title;
+  const place = document.createElement("p");
+  place.textContent = wedding.placeName;
+  const meta = document.createElement("div");
+  meta.className = "event-meta";
+  const time = document.createElement("span");
+  time.textContent = `VÀO LÚC ${event.time}`;
+  const weekday = document.createElement("span");
+  weekday.textContent = wedding.weekday;
+  meta.append(time, weekday);
+  block.append(heading, place, meta, makeDateLockup(wedding.date));
+  if (event.detail) {
+    const detail = document.createElement("p");
+    detail.className = "route-event-detail";
+    detail.textContent = event.detail;
+    block.append(detail);
+  }
+  const lunar = document.createElement("p");
+  lunar.className = "lunar-date";
+  lunar.textContent = wedding.lunarDate;
+  block.append(lunar);
+  return block;
+}
+
+function renderCalendar() {
+  const [year, month, day] = wedding.date.split("-").map(Number);
+  const calendar = document.querySelector(".calendar");
+  const title = calendar.querySelector(".calendar-title");
+  title.textContent = `Tháng ${month} / ${year}`;
+  calendar.setAttribute("aria-label", `Lịch tháng ${month} năm ${year}`);
+  const daysGrid = calendar.querySelector(".days");
+  daysGrid.replaceChildren();
+  const offset = (new Date(year, month - 1, 1).getDay() + 6) % 7;
+  const daysInMonth = new Date(year, month, 0).getDate();
+  for (let blank = 0; blank < offset; blank += 1) {
+    daysGrid.append(document.createElement("span"));
+  }
+  for (let date = 1; date <= daysInMonth; date += 1) {
+    const cell = document.createElement(date === day ? "b" : "span");
+    cell.textContent = String(date);
+    if (date === day) cell.setAttribute("aria-label", `Ngày cưới ${date}`);
+    daysGrid.append(cell);
+  }
+}
+
+function applyWeddingRoute() {
+  document.body.dataset.route = wedding.key;
+  document.querySelector('meta[name="theme-color"]').content =
+    wedding.key === "kd" ? "#082d2b" : "#3b0819";
+  document.title = `Khánh Duy & Diễm Hân — ${wedding.title}`;
+  document.querySelector("#opening-title").setAttribute("aria-label", "Khánh Duy và Diễm Hân");
+  document.querySelector(".opening-date").textContent = wedding.dateLabel;
+  document.querySelector(".hero-photo img").src = wedding.heroPhoto;
+  document.querySelector(".hero-photo img").onerror = (event) => {
+    event.currentTarget.onerror = null;
+    event.currentTarget.src = "kd/images/5.webp";
+  };
+
+  const ceremonyTitle = document.querySelector("#ceremony-title");
+  ceremonyTitle.textContent = "THÔNG TIN LỄ CƯỚI";
+  document.querySelectorAll(".announcement-line")[1].textContent = wedding.ceremonyName;
+  const parents = document.querySelector(".parents-grid");
+  parents.replaceChildren();
+  parents.classList.remove("single-family");
+  const families = [
+    {
+      heading: "NHÀ TRAI",
+      names: ["Ông: Phan Văn Ly", "Bà: Huỳnh Thị Mỹ Hiệp"],
+      address: "Ấp Gò Me, xã Tân Điền, tỉnh Đồng Tháp",
+    },
+    {
+      heading: "NHÀ GÁI",
+      names: ["Ông: Lâm Vũ Oai", "Bà: Trần Thị Hồng Diễm"],
+      address: "Số 28 Ấp Chợ, xã Cái Nhum, tỉnh Vĩnh Long",
+    },
+  ];
+  families.forEach((details, index) => {
+    if (index) {
+      const divider = document.createElement("span");
+      divider.className = "parents-divider";
+      divider.setAttribute("aria-hidden", "true");
+      parents.append(divider);
+    }
+    const family = document.createElement("div");
+    const side = document.createElement("small");
+    side.textContent = "Ông Bà";
+    family.append(side);
+    details.names.forEach((name) => {
+      const line = document.createElement("strong");
+      line.textContent = name;
+      family.append(line);
+    });
+    const address = document.createElement("p");
+    address.textContent = details.address;
+    family.append(address);
+    parents.append(family);
+  });
+
+  const ceremonyBody = document.querySelector(".ceremony-panel .lace-panel-body");
+  ceremonyBody.querySelectorAll(".ceremony-block").forEach((block) => block.remove());
+  wedding.events.forEach((event) => ceremonyBody.append(makeEventBlock(event)));
+
+  const reception = document.querySelector(".reception-panel");
+  reception.querySelector("#reception-title").textContent = "THÔNG TIN TIỆC CƯỚI";
+  reception.querySelector(".lace-panel-body > h3").textContent = "TIỆC CƯỚI SẼ DIỄN RA VÀO LÚC:";
+  const eventMeta = reception.querySelector(".event-meta");
+  eventMeta.children[0].textContent = wedding.time;
+  eventMeta.children[1].textContent = wedding.weekday;
+  reception.querySelector(".date-lockup.large").replaceWith(makeDateLockup(wedding.date, true));
+  reception.querySelector(".lunar-date").textContent = wedding.lunarDate;
+  const receptionTimes = reception.querySelector(".reception-times");
+  receptionTimes.replaceChildren();
+  wedding.events.forEach((event) => {
+    const item = document.createElement("div");
+    const label = document.createElement("span");
+    label.textContent = event.title;
+    const time = document.createElement("strong");
+    time.textContent = event.time;
+    item.append(label, time);
+    receptionTimes.append(item);
+  });
+  renderCalendar();
+  const calendarLink = reception.querySelector(".calendar-link");
+  const start = new Date(`${wedding.date}T${wedding.time}:00+07:00`);
+  const end = new Date(start.getTime() + 3 * 60 * 60 * 1000);
+  const toCalendarDate = (date) =>
+    date.toISOString().replaceAll(/[-:]/g, "").replace(/\.\d{3}/, "");
+  calendarLink.href = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(`Lễ cưới Khánh Duy & Diễm Hân (${wedding.side})`)}&dates=${toCalendarDate(start)}/${toCalendarDate(end)}&details=${encodeURIComponent(wedding.address)}`;
+
+  const location = document.querySelector(".location");
+  location.querySelector("h2").textContent = "TIỆC CƯỚI SẼ TỔ CHỨC TẠI";
+  location.querySelector("p").textContent = wedding.address;
+  const mapQuery = encodeURIComponent(wedding.address);
+  location.querySelector("iframe").src = `https://maps.google.com/maps?q=${mapQuery}&z=15&output=embed`;
+  location.querySelector(".direction-link").href =
+    wedding.mapLink || `https://maps.google.com/?q=${mapQuery}`;
+
+  const timeline = document.querySelector(".timeline");
+  timeline.replaceChildren();
+  wedding.events.forEach((event) => {
+    const item = document.createElement("li");
+    const time = document.createElement("time");
+    time.textContent = event.time;
+    const description = document.createElement("span");
+    description.textContent = event.detail
+      ? `${event.title} · ${event.detail}`
+      : event.title;
+    item.append(time, description);
+    timeline.append(item);
+  });
+  const rsvpOvernight = document.querySelector('[name="overnight"]').closest(".rsvp-field");
+  rsvpOvernight.querySelector("span").textContent = `Anh/chị có ở lại tối ${wedding.overnightDate} không?`;
+  const dressCodeColors = [
+    { color: "#315b79", name: "Xanh" },
+    { color: "#fffdfb", name: "Trắng" },
+    { color: "#171417", name: "Đen" },
+    { color: "#c6ad91", name: "Be" },
+    { color: "#781630", name: "Đỏ" },
+    { color: "#d98da0", name: "Hồng" },
+  ];
+  const dots = document.querySelector(".color-dots");
+  dots.replaceChildren();
+  dots.setAttribute("aria-label", "Màu trang phục: xanh, trắng, đen, be, đỏ và hồng");
+  dressCodeColors.forEach(({ color, name }) => {
+    const swatch = document.createElement("span");
+    swatch.setAttribute("role", "img");
+    swatch.setAttribute("aria-label", name);
+    swatch.title = name;
+    swatch.style.setProperty("--dot", color);
+    if (name === "Trắng") swatch.style.borderColor = "#b8afa9";
+    dots.append(swatch);
+  });
+  document.querySelector("#album-title").textContent = "ALBUM ẢNH";
+  document.querySelector("#schedule-title").textContent = `LỊCH TRÌNH ${wedding.title}`;
+
+  const heroImage = document.querySelector(".hero-photo img");
+  heroImage.alt = `Ảnh cưới Khánh Duy và Diễm Hân — ${wedding.side}`;
+  document.querySelectorAll(".carousel-count").forEach((count) => {
+    count.lastChild.textContent = ` / ${photoSources.length}`;
+  });
 }
 
 function updateCountdown() {
@@ -206,6 +489,10 @@ function buildCarousel() {
     image.src = source;
     image.alt = `Ảnh cưới ${index + 1} của Khánh Duy và Diễm Hân`;
     image.loading = index > 2 ? "lazy" : "eager";
+    image.onerror = () => {
+      image.onerror = null;
+      image.src = `kd/images/${[4, 5, 1, 7, 8, 6, 2, 3][index]}.webp`;
+    };
     button.append(image);
     button.addEventListener("click", () => {
       activePhoto = index;
@@ -284,25 +571,90 @@ function createWish([name, message, time], prepend = false) {
   else wishes.append(article);
 }
 
-function submitWish(event) {
+async function submitWish(event) {
   event.preventDefault();
   const name = document.querySelector("#wishName").value.trim();
   const message = document.querySelector("#wishMessage").value.trim();
   if (!name || !message) return;
+  const button = wishForm.querySelector('[type="submit"]');
+  const originalText = button.textContent;
+  button.disabled = true;
+  button.textContent = "ĐANG GỬI…";
+  try {
+    const response = await fetch(guestbookEndpoint, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({
+        type: "wish",
+        token: guestbookToken,
+        route: wedding.key,
+        name,
+        message,
+      }),
+    });
+    const result = await response.json();
+    if (!result.ok) throw new Error(result.error || "Không thể lưu lời chúc");
+    await loadWishes();
+    wishForm.reset();
+  } catch (error) {
+    console.error("Wish submission failed:", error);
+    alert("Chưa gửi được lời chúc. Vui lòng thử lại sau.");
+  } finally {
+    button.disabled = false;
+    button.textContent = originalText;
+  }
+}
 
-  createWish(
-    [
-      name,
-      message,
-      new Intl.DateTimeFormat("vi-VN", {
-        dateStyle: "short",
-        timeStyle: "medium",
-      }).format(new Date()),
-    ],
-    true,
-  );
-  wishForm.reset();
-  wishes.scrollTop = 0;
+async function submitRsvp(event) {
+  event.preventDefault();
+  const formData = new FormData(rsvpForm);
+  const guestName = String(formData.get("name") || "").trim();
+  if (!guestName) return;
+  const status = document.querySelector("#rsvpStatus");
+  const button = rsvpForm.querySelector('[type="submit"]');
+  const originalText = button.textContent;
+  button.disabled = true;
+  button.textContent = "ĐANG GỬI…";
+  status.textContent = "";
+  try {
+    const response = await fetch(guestbookEndpoint, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({
+        type: "rsvp",
+        token: guestbookToken,
+        route: wedding.key,
+        name: guestName,
+        overnight: formData.get("overnight"),
+        transport: formData.get("transport"),
+      }),
+    });
+    const result = await response.json();
+    if (!result.ok) throw new Error(result.error || "Không thể lưu xác nhận");
+    status.textContent = `Cảm ơn ${guestName}. Phản hồi đã được ghi nhận.`;
+    rsvpForm.reset();
+  } catch (error) {
+    console.error("RSVP submission failed:", error);
+    status.textContent = "Chưa gửi được phản hồi. Vui lòng thử lại sau.";
+  } finally {
+    button.disabled = false;
+    button.textContent = originalText;
+  }
+}
+
+async function loadWishes() {
+  try {
+    const response = await fetch(guestbookEndpoint, { cache: "no-store" });
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    const result = await response.json();
+    if (!Array.isArray(result.wishes)) return;
+    wishes.replaceChildren();
+    result.wishes.forEach((wish) =>
+      createWish([wish.name, wish.message, wish.time || ""]),
+    );
+  } catch (error) {
+    console.error("Could not load wishes from Google Sheets:", error);
+  }
 }
 
 function openGift() {
@@ -385,6 +737,7 @@ document.querySelectorAll("[data-scroll-to]").forEach((button) => {
   );
 });
 wishForm.addEventListener("submit", submitWish);
+rsvpForm.addEventListener("submit", submitRsvp);
 document.addEventListener("keydown", (event) => {
   if (event.key === "Escape" && !giftModal.hidden) closeGift();
   if (event.key === "ArrowLeft") moveCarousel(-1);
@@ -392,6 +745,9 @@ document.addEventListener("keydown", (event) => {
 });
 
 seededWishes.forEach((wish) => createWish(wish));
+loadWishes();
+createHeartRain();
+applyWeddingRoute();
 buildCarousel();
 setupReveal();
 updateCountdown();

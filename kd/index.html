@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#3b0819" />
+    <title>Thiệp cưới nhà trai · Khánh Duy</title>
+    <style>
+      html, body { width: 100%; min-height: 100%; margin: 0; background: #18070d; }
+      body { min-height: 100vh; }
+      .loading { position: fixed; inset: 0; display: grid; place-items: center; color: #fff; font: 18px Georgia, serif; }
+    </style>
+  </head>
+  <body>
+    <p class="loading">Đang mở thiệp…</p>
+    <script>
+      fetch("../index.html")
+        .then((response) => {
+          if (!response.ok) throw new Error("Không tải được thiệp");
+          return response.text();
+        })
+        .then((html) => {
+          html = html.replace(
+            "<head>",
+            '<head><base href="../"><script>window.WEDDING_ROUTE="kd";<\/script>',
+          );
+          document.open();
+          document.write(html);
+          document.close();
+        })
+        .catch(() => {
+          document.querySelector(".loading").textContent = "Không mở được thiệp. Vui lòng tải lại trang.";
+        });
+    </script>
+  </body>
+</html>
