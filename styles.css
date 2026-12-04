@@ -1278,11 +1278,16 @@ body.locked .heart-rain {
   color: #fff8f4;
 }
 
+.guestbook > h2,
+.guestbook > .guestbook-subtitle {
+  font-size: clamp(25px, 4vw, 36px);
+  line-height: 1.2;
+}
+
 .guestbook-subtitle {
   margin: 44px auto 0;
   padding-top: 28px;
   border-top: 1px solid rgb(255 235 228 / 0.35);
-  font-size: 20px !important;
 }
 
 .guestbook form {
@@ -1351,22 +1356,12 @@ body.locked .heart-rain {
 }
 
 .guestbook-actions {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.guestbook-actions > span {
-  display: grid;
-  place-items: center;
-  width: 34px;
-  height: 34px;
-  border-radius: 8px;
-  background: #e5e3df;
+  display: block;
 }
 
 .guestbook-actions .black-button {
-  border-radius: 5px;
+  width: 100%;
+  border-radius: 999px;
 }
 
 .wishes {
