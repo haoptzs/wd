@@ -342,20 +342,17 @@
             />
           </label>
           <label class="rsvp-field">
-            <span>Anh/chị có ở lại tối 19/12 không?</span>
-            <select name="overnight" required>
-              <option value="" disabled selected>Chọn câu trả lời</option>
-              <option value="Có">Có, tôi sẽ ở lại</option>
-              <option value="Không">Không</option>
-            </select>
-          </label>
-          <label class="rsvp-field">
-            <span>Anh/chị đã có xe di chuyển chưa?</span>
-            <select name="transport" required>
-              <option value="" disabled selected>Chọn câu trả lời</option>
-              <option value="Đã có xe">Đã có xe</option>
-              <option value="Chưa có xe">Chưa có xe</option>
-            </select>
+            <span>Số lượng khách tham dự</span>
+            <input
+              id="rsvpQuantity"
+              name="quantity"
+              type="number"
+              min="1"
+              max="50"
+              step="1"
+              value="1"
+              required
+            />
           </label>
           <button class="black-button" type="submit">GỬI XÁC NHẬN</button>
           <p class="rsvp-status" id="rsvpStatus" aria-live="polite"></p>

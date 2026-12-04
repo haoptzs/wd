@@ -650,7 +650,8 @@ async function submitRsvp(event) {
   event.preventDefault();
   const formData = new FormData(rsvpForm);
   const guestName = String(formData.get("name") || "").trim();
-  if (!guestName) return;
+  const quantity = Number(formData.get("quantity"));
+  if (!guestName || !Number.isInteger(quantity) || quantity < 1 || quantity > 50) return;
   const status = document.querySelector("#rsvpStatus");
   const button = rsvpForm.querySelector('[type="submit"]');
   const originalText = button.textContent;
@@ -666,13 +667,12 @@ async function submitRsvp(event) {
         token: guestbookToken,
         route: wedding.key,
         name: guestName,
-        overnight: formData.get("overnight"),
-        transport: formData.get("transport"),
+        quantity,
       }),
     });
     const result = await response.json();
     if (!result.ok) throw new Error(result.error || "Không thể lưu xác nhận");
-    status.textContent = `Cảm ơn ${guestName}. Phản hồi đã được ghi nhận.`;
+    status.textContent = `Cảm ơn ${guestName}. Đã ghi nhận ${quantity} khách tham dự.`;
     rsvpForm.reset();
   } catch (error) {
     console.error("RSVP submission failed:", error);

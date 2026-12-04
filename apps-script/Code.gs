@@ -5,24 +5,40 @@ const TOKEN = "dhdhdhdhdh";
 function setup() {
   const spreadsheet = SpreadsheetApp.openById(SHEET_ID);
   ensureSheet_(spreadsheet, "LoiChuc", ["Thời gian", "Tên khách", "Lời chúc"]);
-  ensureSheet_(spreadsheet, "xacnhannhatrai", [
-    "Thời gian",
-    "Tên khách",
-    "Ở lại tối 16/1?",
-    "Tình trạng xe",
-  ]);
-  ensureSheet_(spreadsheet, "xacnhannhagai", [
-    "Thời gian",
-    "Tên khách",
-    "Ở lại tối 19/12?",
-    "Tình trạng xe",
-  ]);
+  ensureRsvpSheet_(spreadsheet, "xacnhannhatrai");
+  ensureRsvpSheet_(spreadsheet, "xacnhannhagai");
 }
 
 function ensureSheet_(spreadsheet, name, headers) {
   let sheet = spreadsheet.getSheetByName(name);
   if (!sheet) sheet = spreadsheet.insertSheet(name);
   if (sheet.getLastRow() === 0) sheet.appendRow(headers);
+}
+
+function ensureRsvpSheet_(spreadsheet, name) {
+  let sheet = spreadsheet.getSheetByName(name);
+  if (!sheet) sheet = spreadsheet.insertSheet(name);
+
+  if (sheet.getLastRow() === 0) {
+    sheet.appendRow(["Thời gian", "Tên khách", "Số lượng"]);
+    return sheet;
+  }
+
+  sheet.getRange(1, 1).setValue("Thời gian");
+  sheet.getRange(1, 2).setValue("Tên khách");
+  const headers = sheet
+    .getRange(1, 1, 1, Math.max(sheet.getLastColumn(), 2))
+    .getDisplayValues()[0];
+  let quantityColumn = headers.findIndex(
+    (header) => String(header).trim().toLowerCase() === "số lượng",
+  ) + 1;
+
+  // Keep old RSVP responses intact; add the new quantity field in a fresh column.
+  if (!quantityColumn) {
+    quantityColumn = Math.max(sheet.getLastColumn() + 1, 3);
+    sheet.getRange(1, quantityColumn).setValue("Số lượng");
+  }
+  return sheet;
 }
 
 function doPost(event) {
@@ -46,18 +62,26 @@ function doPost(event) {
     if (data.type === "rsvp") {
       const name = clean_(data.name, 70);
       if (!name) return json_({ ok: false, error: "missing_name" });
+      const quantity = Number(data.quantity);
+      if (!Number.isInteger(quantity) || quantity < 1 || quantity > 50) {
+        return json_({ ok: false, error: "invalid_quantity" });
+      }
 
       // Missing or unrecognized routes go to the groom's RSVP sheet by default.
       const route = String(data.route || "kd").trim().toLowerCase();
       const sheetName = route === "dh" ? "xacnhannhagai" : "xacnhannhatrai";
-      const overnight = clean_(data.overnight, 30);
-      const transport = clean_(data.transport, 30);
-      spreadsheet.getSheetByName(sheetName).appendRow([
-        now,
-        name,
-        overnight,
-        transport,
-      ]);
+      const sheet = ensureRsvpSheet_(spreadsheet, sheetName);
+      const headers = sheet
+        .getRange(1, 1, 1, sheet.getLastColumn())
+        .getDisplayValues()[0];
+      const quantityColumn = headers.findIndex(
+        (header) => String(header).trim().toLowerCase() === "số lượng",
+      );
+      const row = Array(sheet.getLastColumn()).fill("");
+      row[0] = now;
+      row[1] = name;
+      row[quantityColumn] = quantity;
+      sheet.appendRow(row);
       return json_({ ok: true, route: route === "dh" ? "dh" : "kd" });
     }
 
