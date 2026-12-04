@@ -17,7 +17,6 @@ const routeData = {
       ["Bà", "Huỳnh Thị Mỹ Hiệp"],
     ],
     placeName: "TƯ GIA NHÀ TRAI",
-    overnightDate: "16/1",
     events: [
       { time: "09:00", title: "CA 1 – ĐÓN KHÁCH", detail: "Người nhà và nhà gái" },
       { time: "12:00", title: "CA 2 – ĐÓN KHÁCH", detail: "Bạn bè, đối tác gia đình" },
@@ -51,7 +50,6 @@ const routeData = {
       ["Bà", "Trần Thị Hồng Diễm"],
     ],
     placeName: "TRUNG TÂM VĂN HÓA HUYỆN MANG THÍT",
-    overnightDate: "19/12",
     events: [{ time: "11:00", title: "LỄ VU QUY", detail: "" }],
     timeline: [
       { time: "08:00", title: "Lễ Gia Tiên Tiệc Hỏi Cưới" },
@@ -470,8 +468,6 @@ function applyWeddingRoute() {
     item.append(time, description);
     timeline.append(item);
   });
-  const rsvpOvernight = document.querySelector('[name="overnight"]').closest(".rsvp-field");
-  rsvpOvernight.querySelector("span").textContent = `Anh/chị có ở lại tối ${wedding.overnightDate} không?`;
   const dressCodeColors = [
     { color: "#315b79", name: "Xanh" },
     { color: "#fffdfb", name: "Trắng" },

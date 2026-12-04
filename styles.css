@@ -1280,8 +1280,9 @@ body.locked .heart-rain {
 
 .guestbook > h2,
 .guestbook > .guestbook-subtitle {
-  font-size: clamp(25px, 4vw, 36px);
-  line-height: 1.2;
+  font-size: clamp(25px, 4vw, 36px) !important;
+  font-weight: 700 !important;
+  line-height: 1.2 !important;
 }
 
 .guestbook-subtitle {
@@ -1361,6 +1362,13 @@ body.locked .heart-rain {
 
 .guestbook-actions .black-button {
   width: 100%;
+  border-radius: 999px;
+}
+
+#rsvpForm > button[type="submit"],
+#wishForm .guestbook-actions > button[type="submit"] {
+  width: 100%;
+  min-height: 40px;
   border-radius: 999px;
 }
 
