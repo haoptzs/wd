@@ -19,7 +19,7 @@ const routeData = {
     placeName: "TƯ GIA NHÀ TRAI",
     events: [
       { time: "09:00", title: "CA 1 – ĐÓN KHÁCH", detail: "Người nhà và nhà gái" },
-      { time: "12:00", title: "CA 2 – ĐÓN KHÁCH", detail: "Bạn bè, đối tác gia đình" },
+      { time: "11:00", title: "CA 2 – ĐÓN KHÁCH", detail: "Bạn bè, đối tác gia đình" },
     ],
     timeline: [
       { time: "05:00", title: "Lễ Gia Tiên Tiệc Nhà Gái" },
